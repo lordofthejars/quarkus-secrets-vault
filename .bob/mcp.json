@@ -1,0 +1,42 @@
+{
+  "mcpServers": {
+    "quarkus-dev-mode": {
+      "type": "streamable-http",
+      "url": "http://localhost:8080/q/dev-mcp",
+      "disabled": false,
+      "alwaysAllow": [
+        "devui-endpoints_getAllEndpoints",
+        "tools_list",
+        "resources_list",
+        "resources_read",
+        "devui-extensions_addExtension",
+        "devui-extensions_listInstallableExtensions",
+        "devui-continuous-testing_start"
+      ]
+    },
+    "vault-mcp": {
+      "command": "podman",
+      "args": [
+        "run",
+        "-i",
+        "--rm",
+        "-e", "VAULT_ADDR",
+        "-e", "VAULT_TOKEN",
+        "hashicorp/vault-mcp-server:0.2"
+      ],
+      "env": {
+        "VAULT_ADDR": "http://localhost:8200",
+        "VAULT_TOKEN": "root"
+      },
+      "disabled": false,
+      "alwaysAllow": [
+        "create_mount",
+        "list_mounts",
+        "list_secrets",
+        "create_secret",
+        "read_secret",
+        "delete_secret"
+      ]
+    }
+  }
+}

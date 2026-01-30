@@ -17,8 +17,7 @@ public class CatImageResource {
     @RestClient
     TheCatService catService;
 
-    @ConfigProperty(name = "cat-apikey")
-    String apiKey; // "sk-test-9f8c7a6b5d4e3c2a1f00000000000000"
+    String apiKey = "sk-test-9f8c7a6b5d4e3c2a1f00000000000000";
 
     @Inject
     Logger logger;
